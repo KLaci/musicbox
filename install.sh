@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 DIR=$PWD
+ME=$(id -un)
 
 if [ "$(id -u)" = 0 ]; then echo "Run this as your normal user, not with sudo."; exit 1; fi
 if ! command -v apt-get >/dev/null; then echo "This installer needs Raspberry Pi OS."; exit 1; fi
@@ -23,12 +24,12 @@ echo "==> Installing the card reader library"
 
 echo "==> Setting up the service"
 for group in spi gpio audio bluetooth; do
-  if getent group "$group" >/dev/null; then sudo usermod -aG "$group" "$USER"; fi
+  if getent group "$group" >/dev/null; then sudo usermod -aG "$group" "$ME"; fi
 done
 [ -f musicbox.env ] || cp musicbox.env.example musicbox.env
 # This one plays music from phones to the Pi, which would compete with MusicBox
 sudo systemctl disable --now bluealsa-aplay.service >/dev/null 2>&1 || true
-sed -e "s|@USER@|$USER|" -e "s|@DIR@|$DIR|g" musicbox.service | sudo tee /etc/systemd/system/musicbox.service >/dev/null
+sed -e "s|@USER@|$ME|" -e "s|@DIR@|$DIR|g" musicbox.service | sudo tee /etc/systemd/system/musicbox.service >/dev/null
 sudo systemctl daemon-reload
 sudo systemctl enable -q musicbox
 sudo systemctl restart musicbox
