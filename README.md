@@ -13,7 +13,7 @@ You do not need to know how to program. If you can copy a command into a termina
 
 **Contents:** [How it works](#how-it-works) | [Parts](#1-get-the-parts) | [Print](#2-print-the-case) | [SD card](#3-prepare-the-sd-card) | [Wiring](#4-connect-the-reader) | [Software](#5-install-the-software) | [Music](#6-add-music) | [Assembly](#7-put-it-together) | [Daily use](#daily-use) | [Settings](#settings) | [Problems](#when-something-does-not-work) | [Safety](#safety)
 
-> **Status, December 2026.** The electronics, the wiring and the dashboard come from the box I built for my own child. Two things here are newer than that. The case has been checked in 3D against every component, but not printed yet, so [measure your parts](#measure-before-you-print) first. The Bluetooth code was rewritten for this repository and has been tested with a simulated speaker. If you build one, please [open an issue](../../issues) and tell me how it went.
+> **Status, December 2026.** I built this box for my own child. Two things to know before you start. The lid is not perfect yet: there is quite a large gap where it meets the box, and [ideas for a better one](../../issues) are very welcome. And the Bluetooth code was rewritten for this repository and has only been tested with a simulated speaker so far. If you build one, please [open an issue](../../issues) and tell me how it went.
 
 ## How it works
 
@@ -278,7 +278,7 @@ MUSICBOX_DEV=1 .venv/bin/python app/main.py      # http://localhost:8080
 | `tools/` | Pairing and test scripts |
 | `case/` | The 3D model and the files to print |
 
-Ideas that would be nice to have: several songs on one card, a volume slider on the dashboard, a sleep timer, cases for other speakers and power banks. Pull requests are welcome.
+Ideas that would be nice to have: a lid that closes without a gap, several songs on one card, a volume slider on the dashboard, a sleep timer, cases for other speakers and power banks. Pull requests are welcome.
 
 ## Thanks
 

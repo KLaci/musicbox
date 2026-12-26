@@ -10,6 +10,8 @@
 
 Outer size: 167 x 78 x 99 mm. A card stands in the slot with about 36 mm showing.
 
+**Known problem:** there is quite a large gap where the lid meets the tub. The lid is held by two tabs on the left and three screws, see `lid()` and `box_tab()` in the source. Improvements are welcome.
+
 ## Changing the size
 
 1. Install [OpenSCAD](https://openscad.org) and open `musicbox-case.scad`.
